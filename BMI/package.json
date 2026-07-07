@@ -1,0 +1,25 @@
+{
+  "name": "healthrisk-ai-bmi",
+  "version": "1.0.0",
+  "description": "HealthRisk AI – BMI & Cardiometabolic Risk Classifier with Node.js, Express and Firebase Firestore.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": ["bmi", "health", "firebase", "express", "nodejs"],
+  "author": "HealthRisk AI",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.4",
+    "express-rate-limit": "^6.10.0",
+    "firebase-admin": "^14.1.0",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

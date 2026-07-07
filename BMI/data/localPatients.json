@@ -1,0 +1,112 @@
+{
+  "patients": [
+    {
+      "id": "1783139072170-a51866ada10568",
+      "patientName": "akhil",
+      "age": 54,
+      "gender": "male",
+      "population": "who",
+      "height": 87,
+      "heightUnit": "cm",
+      "weight": 76,
+      "weightUnit": "kg",
+      "waist": 67,
+      "waistUnit": "cm",
+      "bmi": 100.41,
+      "bmiCategory": "Obese",
+      "riskLevel": "High",
+      "riskColor": "warning",
+      "riskDescription": "Significant risk. Lifestyle changes are strongly recommended.",
+      "recommendation": "Your assessment indicates Obese and High cardiometabolic risk.",
+      "tips": [
+        "Consult your healthcare provider for a personalized plan.",
+        "Reduce sugary drinks, processed snacks, and refined carbohydrates.",
+        "Increase daily steps and include strength or cardio sessions.",
+        "Stay hydrated with 2–3 liters of water daily.",
+        "Include lean proteins, vegetables, and whole grains."
+      ],
+      "createdAt": "2026-07-04T04:24:32.169Z"
+    },
+    {
+      "id": "1783139020332-203027f6873ff",
+      "patientName": "akhil",
+      "age": 54,
+      "gender": "male",
+      "population": "who",
+      "height": 87,
+      "heightUnit": "cm",
+      "weight": 76,
+      "weightUnit": "kg",
+      "waist": 67,
+      "waistUnit": "cm",
+      "bmi": 100.41,
+      "bmiCategory": "Obese",
+      "riskLevel": "High",
+      "riskColor": "warning",
+      "riskDescription": "Significant risk. Lifestyle changes are strongly recommended.",
+      "recommendation": "Your assessment indicates Obese and High cardiometabolic risk.",
+      "tips": [
+        "Consult your healthcare provider for a personalized plan.",
+        "Reduce sugary drinks, processed snacks, and refined carbohydrates.",
+        "Increase daily steps and include strength or cardio sessions.",
+        "Stay hydrated with 2–3 liters of water daily.",
+        "Include lean proteins, vegetables, and whole grains."
+      ],
+      "createdAt": "2026-07-04T04:23:40.330Z"
+    },
+    {
+      "id": "1783138954336-d3f8ba029d3f5",
+      "patientName": "akhil",
+      "age": 54,
+      "gender": "male",
+      "population": "who",
+      "height": 87,
+      "heightUnit": "cm",
+      "weight": 76,
+      "weightUnit": "kg",
+      "waist": 67,
+      "waistUnit": "cm",
+      "bmi": 100.41,
+      "bmiCategory": "Obese",
+      "riskLevel": "High",
+      "riskColor": "warning",
+      "riskDescription": "Significant risk. Lifestyle changes are strongly recommended.",
+      "recommendation": "Your assessment indicates Obese and High cardiometabolic risk.",
+      "tips": [
+        "Consult your healthcare provider for a personalized plan.",
+        "Reduce sugary drinks, processed snacks, and refined carbohydrates.",
+        "Increase daily steps and include strength or cardio sessions.",
+        "Stay hydrated with 2–3 liters of water daily.",
+        "Include lean proteins, vegetables, and whole grains."
+      ],
+      "createdAt": "2026-07-04T04:22:34.336Z"
+    },
+    {
+      "id": "1783138284113-0bfdd0f5f5ac68",
+      "patientName": "Test User",
+      "age": 30,
+      "gender": "male",
+      "population": "who",
+      "height": 170,
+      "heightUnit": "cm",
+      "weight": 70,
+      "weightUnit": "kg",
+      "waist": 80,
+      "waistUnit": "cm",
+      "bmi": 24.22,
+      "bmiCategory": "Normal",
+      "riskLevel": "Low",
+      "riskColor": "success",
+      "riskDescription": "Low cardiometabolic risk. Maintain balanced habits.",
+      "recommendation": "Your assessment indicates Normal and Low cardiometabolic risk.",
+      "tips": [
+        "Continue balanced eating and regular physical activity.",
+        "Stay hydrated with 2–3 liters of water daily.",
+        "Include lean proteins, vegetables, and whole grains.",
+        "Aim for 30 minutes of moderate activity most days.",
+        "Sleep at least 7–8 hours every night."
+      ],
+      "createdAt": "2026-07-04T04:11:24.112Z"
+    }
+  ]
+}

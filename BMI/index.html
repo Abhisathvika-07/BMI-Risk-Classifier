@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HealthRisk AI – BMI & Cardiometabolic Risk Classifier" />
+    <title>HealthRisk AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">HR</div>
+          <div>
+            <p>HealthRisk</p>
+            <span>AI BMI Classifier</span>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="#home">Home</a>
+          <a href="#calculator">Calculator</a>
+          <a href="#history">History</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="toolbar">
+          <button id="themeToggle" class="icon-button" aria-label="Toggle dark mode">🌙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy glass-card">
+            <p class="eyebrow">Smart Healthcare Assessment</p>
+            <h1>HealthRisk AI</h1>
+            <p>Calculate BMI, compare WHO and Asian thresholds, evaluate cardiometabolic risk, and keep patient history securely in Firestore.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#calculator">Start Assessment</a>
+              <button class="btn btn-secondary" id="scrollHistory">View History</button>
+            </div>
+          </div>
+          <div class="hero-visual glass-card">
+            <div class="hero-metrics">
+              <div>
+                <span>+1500</span>
+                <p>Assessments</p>
+              </div>
+              <div>
+                <span>98%</span>
+                <p>Student reviews</p>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <div class="pulse-circle"></div>
+              <div class="hero-icon">🏥</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="features grid-3">
+          <article class="feature-card glass-card">
+            <h3>BMI Calculator</h3>
+            <p>Supports cm, m, ft, kg, lb, in and WHO / Asian standards.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Risk Classifier</h3>
+            <p>Compares BMI and waist circumference to determine cardiometabolic risk.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Patient History</h3>
+            <p>Store and review assessments with search, sort, and export options.</p>
+          </article>
+        </section>
+
+        <section class="calculator-section" id="calculator">
+          <div class="section-header">
+            <h2>BMI + Cardiometabolic Risk Calculator</h2>
+            <p>Enter patient details and get a guided health profile with actionable recommendations.</p>
+          </div>
+
+          <div class="calculator-grid">
+            <form class="calculator-form glass-card" id="bmiForm">
+              <div class="field-group">
+                <label for="patientName">Full Name</label>
+                <input type="text" id="patientName" placeholder="Patient name" required />
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" min="5" max="120" placeholder="Age" required />
+                </div>
+                <div class="field-group">
+                  <label for="gender">Gender</label>
+                  <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="population">Population</label>
+                  <select id="population" required>
+                    <option value="who">WHO Standard</option>
+                    <option value="asian">Asian Standard</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="height">Height</label>
+                  <input type="number" id="height" min="0" step="0.01" placeholder="Height" required />
+                </div>
+                <div class="field-group">
+                  <label for="heightUnit">Unit</label>
+                  <select id="heightUnit" required>
+                    <option value="cm">cm</option>
+                    <option value="m">m</option>
+                    <option value="ft">ft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="weight">Weight</label>
+                  <input type="number" id="weight" min="0" step="0.1" placeholder="Weight" required />
+                </div>
+                <div class="field-group">
+                  <label for="weightUnit">Unit</label>
+                  <select id="weightUnit" required>
+                    <option value="kg">kg</option>
+                    <option value="lb">lb</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="waist">Waist Circumference</label>
+                  <input type="number" id="waist" min="0" step="0.1" placeholder="Waist" required />
+                </div>
+                <div class="field-group">
+                  <label for="waistUnit">Unit</label>
+                  <select id="waistUnit" required>
+                    <option value="cm">cm</option>
+                    <option value="in">in</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary">Calculate</button>
+                <button type="button" class="btn btn-secondary" id="resetForm">Reset</button>
+              </div>
+              <p class="form-note">This tool is educational only and does not replace professional medical advice.</p>
+              <div id="feedback" class="feedback"></div>
+            </form>
+
+            <article class="result-card glass-card" id="resultCard">
+              <div class="result-header">
+                <h3>Assessment Result</h3>
+                <span class="badge badge-info" id="populationBadge">WHO</span>
+              </div>
+              <div class="result-stats">
+                <div>
+                  <p class="small-label">BMI</p>
+                  <h1 id="bmiValue">0.00</h1>
+                </div>
+                <div>
+                  <p class="small-label">Category</p>
+                  <h2 id="bmiCategory">-</h2>
+                </div>
+                <div>
+                  <p class="small-label">Risk</p>
+                  <h2 id="riskLevel">-</h2>
+                </div>
+              </div>
+
+              <div class="risk-details glass-card" id="riskDescription">Complete the calculator to see details.</div>
+              <div class="health-challenge glass-card" id="challengeSection" hidden>
+                <div class="challenge-header">
+                  <div>
+                    <p class="small-label">Wellness challenge</p>
+                    <h4 id="challengeTitle">30-Day Heart Habit Challenge</h4>
+                  </div>
+                  <button type="button" class="btn btn-secondary challenge-button" id="newChallenge">New challenge</button>
+                </div>
+                <p id="challengeText">Complete a personalized wellness task after each assessment to reduce cardiometabolic risk.</p>
+              </div>
+              <div class="recommendations" id="recommendations"></div>
+
+              <div class="button-row">
+                <button class="btn btn-secondary" id="downloadReport">Print / Download</button>
+                <button class="btn btn-success" id="saveRecord">Save Record</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="history-section" id="history">
+          <div class="section-header">
+            <h2>Patient History</h2>
+            <p>Review previous assessments, search by name, filter by risk, and export data.</p>
+          </div>
+          <div class="history-controls glass-card">
+            <input id="searchInput" type="search" placeholder="Search by name" />
+            <select id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest BMI</option>
+              <option value="lowest">Lowest BMI</option>
+            </select>
+            <button class="btn btn-primary" id="refreshHistory">Refresh</button>
+            <button class="btn btn-secondary" id="exportCsv">Export CSV</button>
+          </div>
+          <div class="history-table-wrap glass-card">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>BMI</th>
+                  <th>Category</th>
+                  <th>Risk</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr><td colspan="7">No records yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dashboard-section glass-card" id="dashboard">
+          <div class="section-header">
+            <h2>Health Dashboard</h2>
+            <p>Live patient statistics and BMI distribution.</p>
+          </div>
+          <div class="dashboard-grid">
+            <article class="stat-card">
+              <h3>Total records</h3>
+              <p id="totalRecords">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Average BMI</h3>
+              <p id="averageBmi">0.00</p>
+            </article>
+            <article class="stat-card">
+              <h3>High risk</h3>
+              <p id="highRiskCount">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Asian assessments</h3>
+              <p id="asianCount">0</p>
+            </article>
+          </div>
+          <div class="chart-panel glass-card">
+            <canvas id="riskChart"></canvas>
+          </div>
+          <div class="project-summary glass-card">
+            <div class="summary-header">
+              <h3>Project Insight</h3>
+              <p>HealthRisk AI helps you track BMI, understand cardiometabolic risk, and build healthier habits over time.</p>
+            </div>
+            <ul class="project-highlights">
+              <li><strong>Smart tracking:</strong> save assessments and revisit patient history instantly.</li>
+              <li><strong>Risk-aware analysis:</strong> supports WHO and Asian BMI standards for better insights.</li>
+              <li><strong>Secure persistence:</strong> stores records in Firebase or local fallback storage.</li>
+              <li><strong>Wellness challenge:</strong> get a tailored habit recommendation after each assessment.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="about-section" id="about">
+          <div class="section-header">
+            <h2>About HealthRisk AI</h2>
+            <p>Understand BMI, waist circumference, and cardiometabolic risk as educational healthcare indicators.</p>
+          </div>
+          <div class="about-grid">
+            <article class="info-card glass-card">
+              <h3>What is BMI?</h3>
+              <p>BMI is a measure of body fat based on height and weight. It is used to classify underweight, normal, overweight and obesity.</p>
+            </article>
+            <article class="info-card glass-card">
+              <h3>Asian BMI Standards</h3>
+              <p>Asian thresholds use lower BMI cutoffs to detect increased health risk earlier in population groups.</p>
+            </article>
+            <article class="info-card glass-card">
+              <h3>Waist Circumference</h3>
+              <p>Waist size helps detect abdominal fat distribution, which is linked to cardiometabolic risk.</p>
+            </article>
+            <article class="info-card glass-card">
+              <h3>Disclaimer</h3>
+              <p>This tool provides educational guidance only and should not replace professional medical advice.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+          <div class="section-header">
+            <h2>Contact</h2>
+            <p>Send us feedback or ask questions about the application.</p>
+          </div>
+          <form class="contact-form glass-card" id="contactForm">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" placeholder="Your name" required />
+              </div>
+              <div class="field-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="5" placeholder="How can we help?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Message</button>
+            <div id="contactFeedback" class="feedback"></div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer glass-card">
+        <p>© 2026 HealthRisk AI. This application is for educational purposes only.</p>
+        <div class="footer-links">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#disclaimer">Disclaimer</a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="index.js"></script>
+  </body>
+</html>
